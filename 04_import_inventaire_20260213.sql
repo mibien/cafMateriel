@@ -9,9 +9,9 @@
 -- seront a solder au prealable).
 
 -- ============ Purge (decommenter uniquement si re-import complet) ============
--- SET FOREIGN_KEY_CHECKS = 0;
--- TRUNCATE TABLE materiel;
--- SET FOREIGN_KEY_CHECKS = 1;
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE materiel;
+SET FOREIGN_KEY_CHECKS = 1;
 
 -- ============ Types d'EPI (insertion idempotente) ============
 INSERT INTO types_epi (code, libelle, actif) SELECT 'ANNEAU_CORDELETTE', 'Anneau Cordelette', 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM types_epi WHERE code = 'ANNEAU_CORDELETTE');

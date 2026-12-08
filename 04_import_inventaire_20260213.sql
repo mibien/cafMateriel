@@ -3,12 +3,11 @@
 -- A executer dans phpMyAdmin APRES 01_schema.sql (et 03_update_roles.sql si besoin).
 -- NB : le libelle 'CORDE ①' du classeur correspond au type 'CORDE_SIMPLE' deja existant en base.
 --
--- IMPORTANT : ce fichier est un remplacement complet de l'inventaire.
--- Si la table materiel contient deja l'ancien inventaire, decommenter la section
--- 'Purge' ci-dessous avant l'import (les emprunts en cours referencant du materiel
--- seront a solder au prealable).
+-- IMPORTANT : la section 'Purge' ci-dessous est ACTIVE : l'import remplace entierement
+-- le contenu de la table materiel (solder les emprunts en cours referencant du materiel
+-- avant l'import).
 
--- ============ Purge (decommenter uniquement si re-import complet) ============
+-- ============ Purge : remplacement complet de l'inventaire ============
 SET FOREIGN_KEY_CHECKS = 0;
 TRUNCATE TABLE materiel;
 SET FOREIGN_KEY_CHECKS = 1;

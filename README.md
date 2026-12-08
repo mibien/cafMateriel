@@ -7,6 +7,7 @@
    - `02_import_materiel.sql`
    - `03_update_roles.sql` (ajout du role administrateur)
    - `04_import_inventaire_20260213.sql` (inventaire EPI du 13/02/2026)
+   - `05_correction_type_corde.sql` (rattachement du libelle 'CORDE ①' au type 'CORDE_SIMPLE')
 
 2. **Fichiers** : upload tout le contenu de ce dossier `club-materiel/` a la racine de ton hebergement web OVH (via FTP/SFTP, cf. Manager OVH > Hebergement > FTP-SSH).
 

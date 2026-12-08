@@ -1,7 +1,7 @@
 -- Import de l'inventaire EPI du CAF Bayonne du 13/02/2026
 -- Source : Classeur_Suivi_EPI_recu_20261201.xlsx (315 articles)
 -- A executer dans phpMyAdmin APRES 01_schema.sql (et 03_update_roles.sql si besoin).
--- Encodage : utf8mb4 (le code de type 'CORDE ①' contient un caractere special).
+-- NB : le libelle 'CORDE ①' du classeur correspond au type 'CORDE_SIMPLE' deja existant en base.
 --
 -- IMPORTANT : ce fichier est un remplacement complet de l'inventaire.
 -- Si la table materiel contient deja l'ancien inventaire, decommenter la section
@@ -21,7 +21,7 @@ INSERT INTO types_epi (code, libelle, actif) SELECT 'BAUDRIER_ESCALADE', 'Baudri
 INSERT INTO types_epi (code, libelle, actif) SELECT 'BROCHE_GLACE', 'Broche Glace', 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM types_epi WHERE code = 'BROCHE_GLACE');
 INSERT INTO types_epi (code, libelle, actif) SELECT 'CABLES', 'Cables', 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM types_epi WHERE code = 'CABLES');
 INSERT INTO types_epi (code, libelle, actif) SELECT 'CASQUE', 'Casque', 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM types_epi WHERE code = 'CASQUE');
-INSERT INTO types_epi (code, libelle, actif) SELECT 'CORDE ①', 'Corde ①', 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM types_epi WHERE code = 'CORDE ①');
+INSERT INTO types_epi (code, libelle, actif) SELECT 'CORDE_SIMPLE', 'Corde Simple', 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM types_epi WHERE code = 'CORDE_SIMPLE');
 INSERT INTO types_epi (code, libelle, actif) SELECT 'CORDE_A_DOUBLE', 'Corde A Double', 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM types_epi WHERE code = 'CORDE_A_DOUBLE');
 INSERT INTO types_epi (code, libelle, actif) SELECT 'CORDE_MULTILABEL', 'Corde Multilabel', 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM types_epi WHERE code = 'CORDE_MULTILABEL');
 INSERT INTO types_epi (code, libelle, actif) SELECT 'CORDE_RANDONNEE', 'Corde Randonnee', 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM types_epi WHERE code = 'CORDE_RANDONNEE');
@@ -116,33 +116,33 @@ SELECT id, 'PETZL', 'Grigri avec mousqueton sécu', NULL, NULL, NULL, NULL, NULL
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
 SELECT id, 'SIMOND', 'Tubik2 avec mousqueton sécu', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'ASSUREUR';
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
-SELECT id, 'BEAL', 'Karma_jaune S03', NULL, 2017, NULL, '2017-09-01', 70.0, 9.8, '2027-12-31', NULL, NULL, 'S03', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE ①';
+SELECT id, 'BEAL', 'Karma_jaune S03', NULL, 2017, NULL, '2017-09-01', 70.0, 9.8, '2027-12-31', NULL, NULL, 'S03', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE_SIMPLE';
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
-SELECT id, 'BEAL', 'Karma_Orange S07', NULL, 2018, NULL, '2019-09-01', 70.0, 9.8, '2029-12-31', NULL, NULL, 'S07', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE ①';
+SELECT id, 'BEAL', 'Karma_Orange S07', NULL, 2018, NULL, '2019-09-01', 70.0, 9.8, '2029-12-31', NULL, NULL, 'S07', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE_SIMPLE';
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
-SELECT id, 'BEAL', 'Stinger_Jaune S06', NULL, 2018, NULL, '2018-09-01', 70.0, 9.4, '2028-12-31', NULL, NULL, 'S06', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE ①';
+SELECT id, 'BEAL', 'Stinger_Jaune S06', NULL, 2018, NULL, '2018-09-01', 70.0, 9.4, '2028-12-31', NULL, NULL, 'S06', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE_SIMPLE';
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
-SELECT id, 'PETZL', 'Mambo_Bleue S05', NULL, 2017, NULL, '2017-09-01', 70.0, 10.1, '2027-12-31', NULL, NULL, 'S05', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE ①';
+SELECT id, 'PETZL', 'Mambo_Bleue S05', NULL, 2017, NULL, '2017-09-01', 70.0, 10.1, '2027-12-31', NULL, NULL, 'S05', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE_SIMPLE';
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
-SELECT id, 'MAMMUT', 'Eternity_Classic bleue clair S04', NULL, 2016, NULL, '2017-09-01', 70.0, 9.8, '2027-12-31', NULL, NULL, 'S04', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE ①';
+SELECT id, 'MAMMUT', 'Eternity_Classic bleue clair S04', NULL, 2016, NULL, '2017-09-01', 70.0, 9.8, '2027-12-31', NULL, NULL, 'S04', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE_SIMPLE';
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
-SELECT id, 'BEAL', 'Antidote_Jaune S08', 'N07M01U069323', 2022, NULL, NULL, 70.0, 10.2, '2032-12-31', NULL, NULL, 'S08', 1, 1, 'disponible', NULL, 'NA' FROM types_epi WHERE code = 'CORDE ①';
+SELECT id, 'BEAL', 'Antidote_Jaune S08', 'N07M01U069323', 2022, NULL, NULL, 70.0, 10.2, '2032-12-31', NULL, NULL, 'S08', 1, 1, 'disponible', NULL, 'NA' FROM types_epi WHERE code = 'CORDE_SIMPLE';
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
-SELECT id, 'BEAL', 'Antidote_Jaune S09', NULL, 2022, NULL, '2024-02-01', 70.0, 10.2, '2033-12-31', NULL, NULL, 'S09', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE ①';
+SELECT id, 'BEAL', 'Antidote_Jaune S09', NULL, 2022, NULL, '2024-02-01', 70.0, 10.2, '2033-12-31', NULL, NULL, 'S09', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE_SIMPLE';
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
-SELECT id, 'BEAL', 'Bleue S10', NULL, 2022, NULL, '2022-01-01', 80.0, 10.5, '2031-12-31', NULL, NULL, 'S10', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE ①';
+SELECT id, 'BEAL', 'Bleue S10', NULL, 2022, NULL, '2022-01-01', 80.0, 10.5, '2031-12-31', NULL, NULL, 'S10', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE_SIMPLE';
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
-SELECT id, 'BEAL', 'Bleue S11', NULL, 2022, NULL, '2022-01-01', 80.0, 10.5, '2031-12-31', NULL, NULL, 'S11', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE ①';
+SELECT id, 'BEAL', 'Bleue S11', NULL, 2022, NULL, '2022-01-01', 80.0, 10.5, '2031-12-31', NULL, NULL, 'S11', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE_SIMPLE';
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
-SELECT id, 'BEAL', 'Bleue S14', NULL, 2022, NULL, '2022-01-01', 40.0, 10.5, '2031-12-31', NULL, NULL, 'S14', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE ①';
+SELECT id, 'BEAL', 'Bleue S14', NULL, 2022, NULL, '2022-01-01', 40.0, 10.5, '2031-12-31', NULL, NULL, 'S14', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE_SIMPLE';
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
-SELECT id, 'SIMOND', 'VERTIKA BLEU S01', NULL, 2025, NULL, NULL, 70.0, 9.5, '2035-12-31', NULL, NULL, 'S01', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE ①';
+SELECT id, 'SIMOND', 'VERTIKA BLEU S01', NULL, 2025, NULL, NULL, 70.0, 9.5, '2035-12-31', NULL, NULL, 'S01', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE_SIMPLE';
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
-SELECT id, 'SIMOND', 'VERTIKA BLEU S02', NULL, 2025, NULL, NULL, 70.0, 9.5, '2035-12-31', NULL, NULL, 'S02', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE ①';
+SELECT id, 'SIMOND', 'VERTIKA BLEU S02', NULL, 2025, NULL, NULL, 70.0, 9.5, '2035-12-31', NULL, NULL, 'S02', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE_SIMPLE';
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
-SELECT id, 'SIMOND', 'VERTIKA BLEU S12', NULL, 2025, NULL, NULL, 70.0, 9.5, '2035-12-31', NULL, NULL, 'S12', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE ①';
+SELECT id, 'SIMOND', 'VERTIKA BLEU S12', NULL, 2025, NULL, NULL, 70.0, 9.5, '2035-12-31', NULL, NULL, 'S12', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE_SIMPLE';
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
-SELECT id, 'SIMOND', 'VERTIKA BLEU S13', NULL, 2025, NULL, NULL, 70.0, 9.5, '2035-12-31', NULL, NULL, 'S13', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE ①';
+SELECT id, 'SIMOND', 'VERTIKA BLEU S13', NULL, 2025, NULL, NULL, 70.0, 9.5, '2035-12-31', NULL, NULL, 'S13', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE_SIMPLE';
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
 SELECT id, 'PETZL', 'Tango_Bleue D05', '18F0140266002', 2018, NULL, '2018-01-01', 60.0, 8.5, '2028-12-31', NULL, NULL, 'D5', 1, 1, 'disponible', NULL, NULL FROM types_epi WHERE code = 'CORDE_A_DOUBLE';
 INSERT INTO materiel (type_id, marque, modele, numero_serie, annee_fabrication, date_achat, date_premiere_utilisation, longueur_cm, diametre_mm, date_mise_au_rebut, date_derniere_revision, date_prochaine_revision, sac_rangement, quantite_stock, quantite_disponible, statut, piles, commentaire)
